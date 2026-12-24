@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Suraj Dai! 🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Tone.js for gentle celebratory sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        marigold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        coral: {
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                        },
+                        midnight: {
+                            800: '#1E1B4B',
+                            900: '#0F172A',
+                            950: '#090D1F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle Mandala Radial Pattern Background */
+        .bg-mandala {
+            background-color: #0F172A;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 15%, rgba(244, 63, 94, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.10) 0%, transparent 50%),
+                radial-gradient(rgba(251, 191, 36, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px;
+        }
+
+        /* Gentle Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(3deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(-4deg); }
+        }
+        .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 6s ease-in-out infinite; }
+
+        /* Candle Flame Flicker */
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: translateX(-50%) scale(1.06, 0.94) rotate(2deg); opacity: 0.95; }
+            50% { transform: translateX(-50%) scale(0.95, 1.08) rotate(-1deg); opacity: 1; }
+            75% { transform: translateX(-50%) scale(1.04, 0.96) rotate(3deg); opacity: 0.92; }
+        }
+        .flame {
+            animation: flicker 0.9s infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+        .flame.out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.1);
+            transition: all 0.35s ease-out;
+            animation: none;
+        }
+
+        /* Rising Smoke Effect */
+        @keyframes smokeRise {
+            0% { transform: translateX(-50%) translateY(0) scale(0.4); opacity: 0.85; }
+            50% { transform: translateX(calc(-50% + 6px)) translateY(-22px) scale(1.1); opacity: 0.5; }
+            100% { transform: translateX(calc(-50% - 8px)) translateY(-48px) scale(1.8); opacity: 0; }
+        }
+        .smoke-puff {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        /* Sparkle Pop Effect */
+        @keyframes sparklePop {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            60% { transform: scale(1.25) rotate(90deg); opacity: 0.9; }
+            100% { transform: scale(0) rotate(180deg); opacity: 0; }
+        }
+        .sparkle-burst {
+            animation: sparklePop 0.9s ease-out forwards;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Wish Card Entry */
+        @keyframes cardPopIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .wish-card-new {
+            animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Marigold Toran Sway */
+        @keyframes sway {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+        .toran-sway {
+            transform-origin: top center;
+            animation: sway 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-mandala text-amber-50 font-sans antialiased overflow-x-hidden selection:bg-marigold-500 selection:text-midnight-950">
+
+    <!-- Full-screen Confetti Canvas -->
+    <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Decorative Marigold / Festive Toran Bunting at the Top -->
+    <div class="w-full overflow-hidden pointer-events-none select-none z-20 relative">
+        <div class="toran-sway flex justify-center items-start -mt-1 opacity-90">
+            <svg viewBox="0 0 1200 72" class="w-full max-w-7xl h-12 sm:h-16" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Festive String -->
+                <path d="M0 10 Q150 55 300 10 Q450 55 600 10 Q750 55 900 10 Q1050 55 1200 10" stroke="#FBBF24" stroke-width="2" stroke-opacity="0.7"/>
+                <!-- Marigold Flowers & Leaves Loop -->
+                <g fill="#F59E0B">
+                    <circle cx="75" cy="28" r="7"/><circle cx="150" cy="34" r="9" fill="#F43F5E"/><circle cx="225" cy="28" r="7"/>
+                    <circle cx="375" cy="28" r="7"/><circle cx="450" cy="34" r="9" fill="#FBBF24"/><circle cx="525" cy="28" r="7"/>
+                    <circle cx="675" cy="28" r="7"/><circle cx="750" cy="34" r="9" fill="#F43F5E"/><circle cx="825" cy="28" r="7"/>
+                    <circle cx="975" cy="28" r="7"/><circle cx="1050" cy="34" r="9" fill="#FBBF24"/><circle cx="1125" cy="28" r="7"/>
+                </g>
+                <!-- Hanging Tassels -->
+                <g stroke="#FBBF24" stroke-width="2">
+                    <line x1="150" y1="43" x2="150" y2="62"/>
+                    <circle cx="150" cy="64" r="3" fill="#F59E0B" stroke="none"/>
+                    <line x1="450" y1="43" x2="450" y2="62"/>
+                    <circle cx="450" cy="64" r="3" fill="#F43F5E" stroke="none"/>
+                    <line x1="750" y1="43" x2="750" y2="62"/>
+                    <circle cx="750" cy="64" r="3" fill="#F59E0B" stroke="none"/>
+                    <line x1="1050" y1="43" x2="1050" y2="62"/>
+                    <circle cx="1050" cy="64" r="3" fill="#F43F5E" stroke="none"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-3 z-30 px-4 max-w-4xl mx-auto">
+        <div class="bg-midnight-900/75 backdrop-blur-md border border-marigold-400/25 rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-lg shadow-black/30">
+            <a href="#top" class="font-display font-bold text-lg text-marigold-400 tracking-wide flex items-center gap-2">
+                <span>✨</span> Suraj Dai
+            </a>
+            <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-amber-100/85">
+                <a href="#cake" class="hover:text-marigold-400 transition-colors">Make a Wish</a>
+                <a href="#appreciation" class="hover:text-marigold-400 transition-colors">Best Dai</a>
+                <a href="#wishes" class="hover:text-marigold-400 transition-colors">Wishes Wall</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="top" class="relative min-h-[82vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-8 pb-16 overflow-hidden">
+        <!-- Decorative Floating Elements -->
+        <div class="absolute top-16 left-6 sm:left-16 text-3xl sm:text-5xl opacity-70 animate-float pointer-events-none select-none">🎈</div>
+        <div class="absolute top-28 right-8 sm:right-20 text-3xl sm:text-5xl opacity-70 animate-float-reverse pointer-events-none select-none">🪔</div>
+        <div class="absolute bottom-24 left-10 sm:left-24 text-2xl sm:text-4xl opacity-60 animate-float-reverse pointer-events-none select-none">🌼</div>
+        <div class="absolute bottom-20 right-10 sm:right-24 text-2xl sm:text-4xl opacity-60 animate-float pointer-events-none select-none">🎉</div>
+
+        <div class="max-w-3xl mx-auto z-10">
+            <!-- Subtle Nepali Greeting Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-marigold-500/15 border border-marigold-400/40 text-marigold-300 text-xs sm:text-sm font-medium mb-6 shadow-inner">
+                <span>🌼</span>
+                <span>जन्मदिनको हार्दिक शुभकामना</span>
+                <span>🌼</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl tracking-tight leading-tight mb-6">
+                <span class="block text-amber-50 drop-shadow-sm">Happy Birthday,</span>
+                <span class="block mt-1 bg-gradient-to-r from-marigold-300 via-coral-400 to-marigold-400 bg-clip-text text-transparent">
+                    Suraj Dai!
+                </span>
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-amber-100/80 max-w-xl mx-auto leading-relaxed mb-10">
+                Celebrating the brother who brings warmth, wisdom, endless laughs, and steady guidance to everyone lucky enough to know you.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#cake" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-marigold-500 to-coral-500 hover:from-marigold-400 hover:to-coral-400 text-midnight-950 font-bold text-base shadow-lg shadow-coral-500/25 transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
+                    <span>🎂</span> Make a Wish
+                </a>
+                <a href="#wishes" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-midnight-800/80 hover:bg-midnight-800 border border-marigold-400/35 text-amber-100 font-semibold text-base transition-all duration-200 flex items-center justify-center gap-2">
+                    <span>💌</span> Leave a Wish
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- INTERACTIVE CAKE SECTION -->
+    <section id="cake" class="relative py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div class="reveal bg-gradient-to-b from-midnight-800/85 to-midnight-900/90 border border-marigold-400/25 rounded-3xl p-6 sm:p-10 md:p-12 text-center shadow-2xl shadow-black/40 backdrop-blur-sm">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-marigold-400">Interactive Moment</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-amber-50 mt-2 mb-3">
+                Light the Candles &amp; Make a Wish
+            </h2>
+            <p id="cake-instruction" class="text-amber-100/75 text-sm sm:text-base max-w-md mx-auto mb-10">
+                Close your eyes, make a wish for the year ahead, and tap the birthday cake to blow out the candles!
+            </p>
+
+            <!-- Interactive Cake Container -->
+            <div class="flex flex-col items-center justify-center">
+                <button id="cake-trigger" type="button" aria-label="Birthday cake - tap to blow out candles" class="group relative focus:outline-none cursor-pointer transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] p-4">
+                    <!-- Sparkle Layer (populated dynamically on blow out) -->
+                    <div id="sparkle-layer" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+
+                    <!-- Cake Visual -->
+                    <div class="relative w-64 sm:w-72 mx-auto pt-12">
+                        <!-- Candles Row -->
+                        <div class="flex justify-center items-end gap-5 sm:gap-6 mb-[-6px] relative z-10">
+                            <!-- 5 Candles generated cleanly -->
+                            <div class="candle relative w-3.5 h-12 rounded-t-sm bg-gradient-to-b from-coral-400 to-coral-600 shadow-inner">
+                                <div class="wick absolute -top-2 left-1/2 -translate-x-1/2 w-0.5 h-2.5 bg-amber-950"></div>
+                                <div class="flame absolute -top-7 left-1/2 w-3.5 h-6 rounded-full bg-gradient-to-t from-marigold-500 via-yellow-300 to-white shadow-[0_0_16px_6px_rgba(251,191,36,0.65)]"></div>
+                                <div class="smoke-anchor absolute -top-3 left-1/2"></div>
+                            </div>
+                            <div class="candle relative w-3.5 h-14 rounded-t-sm bg-gradient-to-b from-marigold-300 to-marigold-500 shadow-inner">
+                                <div class="wick absolute -top-2 left-1/2 -translate-x-1/2 w-0.5 h-2.5 bg-amber-950"></div>
+                                <div class="flame absolute -top-7 left-1/2 w-3.5 h-6 rounded-full bg-gradient-to-t from-marigold-500 via-yellow-300 to-white shadow-[0_0_16px_6px_rgba(251,191,36,0.65)]" style="animation-delay: 0.15s"></div>
+                                <div class="smoke-anchor absolute -top-3 left-1/2"></div>
+                            </div>
+                            <div class="candle relative w-3.5 h-16 rounded-t-sm bg-gradient-to-b from-amber-100 to-amber-300 shadow-inner">
+                                <div class="wick absolute -top-2 left-1/2 -translate-x-1/2 w-0.5 h-2.5 bg-amber-950"></div>
+                                <div class="flame absolute -top-7 left-1/2 w-3.5 h-6 rounded-full bg-gradient-to-t from-marigold-500 via-yellow-300 to-white shadow-[0_0_16px_6px_rgba(251,191,36,0.65)]" style="animation-delay: 0.3s"></div>
+                                <div class="smoke-anchor absolute -top-3 left-1/2"></div>
+                            </div>
+                            <div class="candle relative w-3.5 h-14 rounded-t-sm bg-gradient-to-b from-marigold-300 to-marigold-500 shadow-inner">
+                                <div class="wick absolute -top-2 left-1/2 -translate-x-1/2 w-0.5 h-2.5 bg-amber-950"></div>
+                                <div class="flame absolute -top-7 left-1/2 w-3.5 h-6 rounded-full bg-gradient-to-t from-marigold-500 via-yellow-300 to-white shadow-[0_0_16px_6px_rgba(251,191,36,0.65)]" style="animation-delay: 0.45s"></div>
+                                <div class="smoke-anchor absolute -top-3 left-1/2"></div>
+                            </div>
+                            <div class="candle relative w-3.5 h-12 rounded-t-sm bg-gradient-to-b from-coral-400 to-coral-600 shadow-inner">
+                                <div class="wick absolute -top-2 left-1/2 -translate-x-1/2 w-0.5 h-2.5 bg-amber-950"></div>
+                                <div class="flame absolute -top-7 left-1/2 w-3.5 h-6 rounded-full bg-gradient-to-t from-marigold-500 via-yellow-300 to-white shadow-[0_0_16px_6px_rgba(251,191,36,0.65)]" style="animation-delay: 0.2s"></div>
+                                <div class="smoke-anchor absolute -top-3 left-1/2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Top Cake Tier -->
+                        <div class="relative w-44 sm:w-48 h-16 mx-auto bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 rounded-t-2xl border-t-4 border-amber-100 shadow-md overflow-hidden">
+                            <!-- Cream Frosting Drips -->
+                            <div class="w-full h-6 bg-amber-100 flex justify-around items-end rounded-t-xl">
+                                <div class="w-6 h-5 bg-amber-100 rounded-b-full -mb-2.5"></div>
+                                <div class="w-5 h-7 bg-amber-100 rounded-b-full -mb-4"></div>
+                                <div class="w-7 h-4 bg-amber-100 rounded-b-full -mb-2"></div>
+                                <div class="w-5 h-6 bg-amber-100 rounded-b-full -mb-3.5"></div>
+                                <div class="w-6 h-5 bg-amber-100 rounded-b-full -mb-2.5"></div>
+                            </div>
+                            <!-- Sprinkles -->
+                            <div class="mt-4 flex justify-center gap-4 text-[10px]">
+                                <span class="w-2 h-2 rounded-full bg-marigold-400"></span>
+                                <span class="w-2 h-2 rounded-full bg-coral-400"></span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                                <span class="w-2 h-2 rounded-full bg-marigold-300"></span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Cake Tier -->
+                        <div class="relative w-60 sm:w-64 h-20 mx-auto bg-gradient-to-r from-coral-600 via-coral-500 to-coral-600 rounded-t-xl border-t-4 border-marigold-300 shadow-xl overflow-hidden flex items-center justify-center">
+                            <span class="font-display italic font-bold text-amber-50 text-lg tracking-wide drop-shadow">
+                                Happy Birthday!
+                            </span>
+                            <!-- Decorative Pearl Trim -->
+                            <div class="absolute bottom-1 left-0 right-0 flex justify-around px-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-marigold-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-marigold-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-marigold-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-marigold-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-marigold-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-marigold-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-marigold-300"></span>
+                            </div>
+                        </div>
+
+                        <!-- Golden Cake Plate -->
+                        <div class="w-full h-4 bg-gradient-to-r from-marigold-600 via-marigold-300 to-marigold-600 rounded-full shadow-lg shadow-black/50"></div>
+                    </div>
+                </button>
+
+                <!-- Action Button below Cake -->
+                <button id="cake-action-btn" type="button" class="mt-6 px-6 py-2.5 rounded-full bg-marigold-500/20 hover:bg-marigold-500/35 border border-marigold-400/50 text-marigold-200 font-semibold text-sm transition-all duration-200">
+                    💨 Blow Out the Candles
+                </button>
+
+                <!-- Hidden Heartfelt Message Revealed After Blowing Out Candles -->
+                <div id="wish-message" class="hidden mt-8 max-w-xl mx-auto p-6 rounded-2xl bg-gradient-to-r from-marigold-500/15 via-coral-500/15 to-marigold-500/15 border border-marigold-400/40 shadow-lg">
+                    <p class="text-2xl mb-2">✨🙏✨</p>
+                    <h3 class="font-display font-bold text-2xl text-marigold-300 mb-2">
+                        May Every Wish Come True, Suraj Dai!
+                    </h3>
+                    <p class="text-amber-50/90 text-sm sm:text-base leading-relaxed">
+                        You truly deserve a year filled with boundless joy, good health, big wins, and unforgettable memories. Thank you for always being our rock and inspiration!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPRECIATION CARDS SECTION -->
+    <section id="appreciation" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="reveal text-center mb-12">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-coral-400">With Gratitude &amp; Love</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-amber-50 mt-2">
+                Why You're the Best Dai
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="reveal bg-midnight-800/75 hover:bg-midnight-800 border border-marigold-400/20 hover:border-marigold-400/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 shadow-xl shadow-black/25">
+                <div class="w-12 h-12 rounded-xl bg-marigold-500/20 border border-marigold-400/30 flex items-center justify-center text-2xl mb-4">
+                    🧭
+                </div>
+                <h3 class="font-display font-bold text-xl text-marigold-300 mb-2">Always Guiding Us</h3>
+                <p class="text-amber-100/75 text-sm leading-relaxed">
+                    Whenever life gets confusing, your calm advice and honest perspective always help us find the right direction.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="reveal bg-midnight-800/75 hover:bg-midnight-800 border border-coral-400/20 hover:border-coral-400/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 shadow-xl shadow-black/25" style="transition-delay: 80ms;">
+                <div class="w-12 h-12 rounded-xl bg-coral-500/20 border border-coral-400/30 flex items-center justify-center text-2xl mb-4">
+                    ☀️
+                </div>
+                <h3 class="font-display font-bold text-xl text-coral-300 mb-2">Endless Good Vibes</h3>
+                <p class="text-amber-100/75 text-sm leading-relaxed">
+                    You have a rare gift for lighting up every room you walk into and turning ordinary days into warm memories.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="reveal bg-midnight-800/75 hover:bg-midnight-800 border border-amber-300/20 hover:border-amber-300/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 shadow-xl shadow-black/25" style="transition-delay: 160ms;">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl mb-4">
+                    🛡️
+                </div>
+                <h3 class="font-display font-bold text-xl text-amber-200 mb-2">Unmatched Support</h3>
+                <p class="text-amber-100/75 text-sm leading-relaxed">
+                    Through highs and lows, you've always stood by us with quiet strength, kindness, and unwavering loyalty.
+                </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="reveal bg-midnight-800/75 hover:bg-midnight-800 border border-rose-400/20 hover:border-rose-400/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 shadow-xl shadow-black/25" style="transition-delay: 240ms;">
+                <div class="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-2xl mb-4">
+                    😂
+                </div>
+                <h3 class="font-display font-bold text-xl text-rose-300 mb-2">Best Laughs</h3>
+                <p class="text-amber-100/75 text-sm leading-relaxed">
+                    From witty jokes to unforgettable stories, hanging out with you guarantees sore cheeks from laughing so hard.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE WISHES WALL -->
+    <section id="wishes" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="reveal text-center mb-10">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-marigold-400">Community Love</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-amber-50 mt-2 mb-3">
+                Birthday Wishes Wall
+            </h2>
+            <p class="text-amber-100/75 text-sm sm:text-base max-w-lg mx-auto">
+                Add your own birthday message for Suraj Dai and pin a colorful card onto the wall!
+            </p>
+        </div>
+
+        <!-- Pin a Wish Form -->
+        <form id="wish-form" class="reveal max-w-2xl mx-auto mb-12 bg-midnight-800/80 border border-marigold-400/25 rounded-2xl p-5 sm:p-6 shadow-xl shadow-black/30">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="wish-name" class="block text-xs font-semibold text-amber-200/90 uppercase tracking-wider mb-1.5">Your Name</label>
+                    <input id="wish-name" type="text" required maxlength="40" placeholder="e.g., Aarav"
+                        class="w-full px-4 py-2.5 rounded-xl bg-midnight-950/70 border border-amber-100/15 focus:border-marigold-400 focus:outline-none text-amber-50 placeholder-amber-100/35 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-amber-200/90 uppercase tracking-wider mb-1.5">Card Color</label>
+                    <div class="flex items-center gap-3 pt-1.5" id="color-picker">
+                        <button type="button" data-color="marigold" aria-label="Marigold color" class="w-7 h-7 rounded-full bg-marigold-500 ring-2 ring-offset-2 ring-offset-midnight-900 ring-amber-50 transition-transform hover:scale-110"></button>
+                        <button type="button" data-color="coral" aria-label="Coral color" class="w-7 h-7 rounded-full bg-coral-500 opacity-75 hover:opacity-100 transition-transform hover:scale-110"></button>
+                        <button type="button" data-color="indigo" aria-label="Indigo color" class="w-7 h-7 rounded-full bg-indigo-500 opacity-75 hover:opacity-100 transition-transform hover:scale-110"></button>
+                        <button type="button" data-color="emerald" aria-label="Emerald color" class="w-7 h-7 rounded-full bg-emerald-500 opacity-75 hover:opacity-100 transition-transform hover:scale-110"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label for="wish-text" class="block text-xs font-semibold text-amber-200/90 uppercase tracking-wider mb-1.5">Your Birthday Wish</label>
+                <textarea id="wish-text" rows="3" required maxlength="240" placeholder="Write something warm for Suraj Dai..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-midnight-950/70 border border-amber-100/15 focus:border-marigold-400 focus:outline-none text-amber-50 placeholder-amber-100/35 text-sm resize-none"></textarea>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+                <span id="form-feedback" class="text-xs text-marigold-300 font-medium"></span>
+                <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-marigold-500 to-coral-500 hover:from-marigold-400 hover:to-coral-400 text-midnight-950 font-bold text-sm shadow-lg transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                    <span>📌</span> Pin Wish
+                </button>
+            </div>
+        </form>
+
+        <!-- Wishes Grid -->
+        <div id="wishes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Wishes are populated by JS -->
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-marigold-400/20 bg-midnight-950/70 py-12 px-4 text-center">
+        <div class="max-w-2xl mx-auto">
+            <p class="text-2xl mb-3">🌼✨🎂</p>
+            <p class="font-display font-bold text-xl sm:text-2xl text-marigold-300 mb-2">
+                Wishing you a year full of success, good health, and happiness!
+            </p>
+            <p class="text-amber-100/60 text-sm">
+                Made with respect &amp; love for Suraj Dai. Happy Birthday!
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating "Pop Confetti" Button -->
+    <button id="confetti-btn" type="button" title="Pop Confetti!"
+        class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-gradient-to-r from-marigold-500 to-coral-500 hover:from-marigold-400 hover:to-coral-400 text-midnight-950 font-bold text-sm shadow-xl shadow-black/40 flex items-center gap-2 transform hover:scale-105 active:scale-95 transition-all duration-200 border border-amber-100/40">
+        <span class="text-lg">🎉</span>
+        <span class="hidden sm:inline">Pop Confetti</span>
+    </button>
+
+    <script>
+        /* =========================================================
+           1. CONFETTI CANVAS ENGINE
+        ========================================================= */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+        let animationFrameId = null;
+
+        const CONFETTI_COLORS = ['#FBBF24', '#F59E0B', '#F43F5E', '#FB7185', '#FEF3C7', '#818CF8', '#34D399'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti(count = 110, originX = canvas.width / 2, originY = canvas.height * 0.35) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 9 + 4;
+                confettiParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed * (Math.random() * 0.8 + 0.5),
+                    vy: Math.sin(angle) * speed - Math.random() * 6 - 3,
+                    size: Math.random() * 8 + 5,
+                    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 12,
+                    gravity: 0.22 + Math.random() * 0.1,
+                    opacity: 1,
+                    shape: Math.random() > 0.4 ? 'rect' : 'circle'
+                });
+            }
+            if (!animationFrameId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiParticles = confettiParticles.filter(p => p.opacity > 0.02 && p.y < canvas.height + 40);
+
+            for (const p of confettiParticles) {
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.99;
+                p.rotation += p.rotationSpeed;
+                if (p.y > canvas.height * 0.7) {
+                    p.opacity -= 0.02;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                if (p.shape === 'rect') {
+                    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            if (confettiParticles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                animationFrameId = null;
+            }
+        }
+
+        /* Optional gentle celebratory chime using Tone.js */
+        function playChime() {
+            try {
+                if (typeof Tone === 'undefined') return;
+                Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.02, decay: 0.25, sustain: 0.1, release: 0.8 }
+                }).toDestination();
+                synth.volume.value = -10;
+                const now = Tone.now();
+                synth.triggerAttackRelease('C5', '8n', now);
+                synth.triggerAttackRelease('E5', '8n', now + 0.12);
+                synth.triggerAttackRelease('G5', '8n', now + 0.24);
+                synth.triggerAttackRelease('C6', '4n', now + 0.36);
+            } catch (e) {
+                // Gracefully ignore audio errors if blocked by browser
+            }
+        }
+
+        // Pop Confetti Button
+        document.getElementById('confetti-btn').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            launchConfetti(90, rect.left + rect.width / 2, rect.top);
+            playChime();
+        });
+
+        /* =========================================================
+           2. INTERACTIVE BIRTHDAY CAKE
+        ========================================================= */
+        let candlesLit = true;
+        const cakeTrigger = document.getElementById('cake-trigger');
+        const cakeActionBtn = document.getElementById('cake-action-btn');
+        const cakeInstruction = document.getElementById('cake-instruction');
+        const wishMessage = document.getElementById('wish-message');
+        const sparkleLayer = document.getElementById('sparkle-layer');
+
+        function spawnSmokeAndSparkles() {
+            // Smoke puffs above each candle
+            document.querySelectorAll('.smoke-anchor').forEach((anchor, idx) => {
+                setTimeout(() => {
+                    const puff = document.createElement('div');
+                    puff.className = 'smoke-puff absolute w-4 h-4 rounded-full bg-amber-100/60 blur-[2px] pointer-events-none';
+                    anchor.appendChild(puff);
+                    setTimeout(() => puff.remove(), 1700);
+                }, idx * 50);
+            });
+
+            // Golden sparkles around the cake
+            sparkleLayer.innerHTML = '';
+            const symbols = ['✨', '⭐', '💫', '🌼'];
+            for (let i = 0; i < 12; i++) {
+                const sp = document.createElement('span');
+                sp.textContent = symbols[i % symbols.length];
+                sp.className = 'sparkle-burst absolute text-xl pointer-events-none select-none';
+                sp.style.left = `${15 + Math.random() * 70}%`;
+                sp.style.top = `${5 + Math.random() * 55}%`;
+                sp.style.animationDelay = `${Math.random() * 0.25}s`;
+                sparkleLayer.appendChild(sp);
+                setTimeout(() => sp.remove(), 1200);
+            }
+        }
+
+        function toggleCandles() {
+            const flames = document.querySelectorAll('.flame');
+            if (candlesLit) {
+                candlesLit = false;
+                flames.forEach(f => f.classList.add('out'));
+                spawnSmokeAndSparkles();
+
+                const rect = cakeTrigger.getBoundingClientRect();
+                launchConfetti(140, rect.left + rect.width / 2, rect.top + rect.height / 3);
+                playChime();
+
+                wishMessage.classList.remove('hidden');
+                wishMessage.classList.add('wish-card-new');
+                cakeInstruction.textContent = 'Woohoo! Your wish has been sent to the stars ✨';
+                cakeActionBtn.textContent = '🔥 Re-light the Candles';
+            } else {
+                candlesLit = true;
+                flames.forEach(f => f.classList.remove('out'));
+                wishMessage.classList.add('hidden');
+                cakeInstruction.textContent = 'Close your eyes, make a wish for the year ahead, and tap the birthday cake to blow out the candles!';
+                cakeActionBtn.textContent = '💨 Blow Out the Candles';
+            }
+        }
+
+        cakeTrigger.addEventListener('click', toggleCandles);
+        cakeActionBtn.addEventListener('click', toggleCandles);
+
+        /* =========================================================
+           3. INTERACTIVE WISHES WALL
+        ========================================================= */
+        const COLOR_STYLES = {
+            marigold: 'bg-marigold-500/15 border-marigold-400/40 text-marigold-100',
+            coral: 'bg-coral-500/15 border-coral-400/40 text-rose-100',
+            indigo: 'bg-indigo-500/20 border-indigo-400/40 text-indigo-100',
+            emerald: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-100',
+        };
+        const BADGE_STYLES = {
+            marigold: 'text-marigold-300',
+            coral: 'text-coral-300',
+            indigo: 'text-indigo-300',
+            emerald: 'text-emerald-300',
+        };
+
+        const DEFAULT_WISHES = [
+            {
+                name: 'Suman',
+                text: 'Happy Birthday Suraj Dai! Wishing you endless happiness, good health, and great adventures ahead.',
+                color: 'marigold',
+                date: 'Just now'
+            },
+            {
+                name: 'Pratiksha',
+                text: 'Thank you for always being the coolest and most supportive Dai. Have an amazing year full of success!',
+                color: 'coral',
+                date: 'Today'
+            },
+            {
+                name: 'Rohan',
+                text: 'Cheers to more laughs, momo outings, and unforgettable memories! Enjoy your special day Dai 🎉',
+                color: 'indigo',
+                date: 'Today'
+            }
+        ];
+
+        let selectedColor = 'marigold';
+        const colorButtons = document.querySelectorAll('#color-picker button');
+        colorButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedColor = btn.dataset.color;
+                colorButtons.forEach(b => {
+                    b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-midnight-900', 'ring-amber-50');
+                    b.classList.add('opacity-75');
+                });
+                btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-midnight-900', 'ring-amber-50');
+                btn.classList.remove('opacity-75');
+            });
+        });
+
+        function loadWishes() {
+            try {
+                const saved = localStorage.getItem('suraj_dai_wishes');
+                return saved ? JSON.parse(saved) : DEFAULT_WISHES;
+            } catch (e) {
+                return DEFAULT_WISHES;
+            }
+        }
+
+        function saveWishes(wishes) {
+            try {
+                localStorage.setItem('suraj_dai_wishes', JSON.stringify(wishes));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+        }
+
+        let wishesList = loadWishes();
+        const wishesGrid = document.getElementById('wishes-grid');
+
+        function renderWishes(animateFirst = false) {
+            wishesGrid.innerHTML = '';
+            wishesList.forEach((wish, index) => {
+                const card = document.createElement('article');
+                const style = COLOR_STYLES[wish.color] || COLOR_STYLES.marigold;
+                const badge = BADGE_STYLES[wish.color] || BADGE_STYLES.marigold;
+                card.className = `rounded-2xl border p-5 shadow-lg backdrop-blur-sm flex flex-col justify-between ${style} ${animateFirst && index === 0 ? 'wish-card-new' : ''}`;
+
+                const p = document.createElement('p');
+                p.className = 'text-sm sm:text-base leading-relaxed mb-4';
+                p.textContent = `"${wish.text}"`;
+
+                const footer = document.createElement('div');
+                footer.className = 'flex items-center justify-between text-xs pt-3 border-t border-white/10';
+
+                const author = document.createElement('span');
+                author.className = `font-bold ${badge}`;
+                author.textContent = `— ${wish.name}`;
+
+                const time = document.createElement('span');
+                time.className = 'text-amber-100/50';
+                time.textContent = wish.date || 'Today';
+
+                footer.appendChild(author);
+                footer.appendChild(time);
+                card.appendChild(p);
+                card.appendChild(footer);
+                wishesGrid.appendChild(card);
+            });
+        }
+
+        renderWishes(false);
+
+        const wishForm = document.getElementById('wish-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        wishForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('wish-name');
+            const textInput = document.getElementById('wish-text');
+            const name = nameInput.value.trim();
+            const text = textInput.value.trim();
+            if (!name || !text) return;
+
+            wishesList.unshift({
+                name,
+                text,
+                color: selectedColor,
+                date: 'Just pinned'
+            });
+            saveWishes(wishesList);
+            renderWishes(true);
+            wishForm.reset();
+
+            formFeedback.textContent = '✨ Your wish has been pinned!';
+            launchConfetti(60, canvas.width / 2, canvas.height * 0.5);
+            setTimeout(() => { formFeedback.textContent = ''; }, 3000);
+        });
+
+        /* =========================================================
+           4. SCROLL REVEAL & INITIAL CELEBRATION
+        ========================================================= */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Gentle celebratory confetti on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                launchConfetti(90, canvas.width / 2, canvas.height * 0.25);
+            }, 400);
+        });
+    </script>
+</body>
+</html>
